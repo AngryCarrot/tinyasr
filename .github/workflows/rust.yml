@@ -1,0 +1,17 @@
+name: build-tinyasr
+on: [workflow_dispatch]
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --features c-api
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-win-x64
+          path: |
+            include/
+            target/release/*.lib
+            target/release/*.a
+            target/release/*.dll
